@@ -698,16 +698,6 @@ function MainApp() {
                 >
                   Record Point
                 </button>
-                <button
-                  onClick={() => {
-                    setFinishAfterExport(true);
-                    setShowExportModal(true);
-                  }}
-                  className="finish-track-button"
-                  disabled={trackPoints.length < 2 || isExporting}
-                >
-                  Finish
-                </button>
               </div>
             ) : (
               <div className="auto-controls">
@@ -894,6 +884,23 @@ function MainApp() {
             Clear
           </button>
         </div>
+        {!showStartModal && trackId && recordingMode === 'manual' && (
+          <div className="finish-track-controls">
+            <button
+              type="button"
+              onClick={() => {
+                if (!window.confirm('Finish this track? You can keep recording by choosing Cancel.')) return;
+                setFinishAfterExport(true);
+                setShowExportModal(true);
+              }}
+              className="finish-track-button"
+              disabled={trackPoints.length < 2 || isExporting}
+            >
+              <span className="material-icons" aria-hidden="true">flag</span>
+              Finish Track
+            </button>
+          </div>
+        )}
       </header>
 
       {!trackId && (
