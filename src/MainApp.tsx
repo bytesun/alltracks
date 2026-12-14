@@ -721,28 +721,39 @@ function MainApp() {
         {trackPoints.length > 0 && (
           <div className="stats">
             {trackName && <h3 style={{ margin: 0, marginBottom: 8 }}>{trackName}</h3>}
-            {trackType && <p style={{ margin: 0, marginBottom: 12, fontSize: '14px', color: '#666', textTransform: 'capitalize' }}>{trackType}</p>}
-            <p>Start time: {new Date(trackPoints[0].timestamp).toLocaleString()}</p>
-            <p>Moving Time: {getMovingTime().toFixed(2)} hours</p>
-            <p>Distance: {getTotalDistance().toFixed(2)} km</p>
-            <p>Pace: {getPaceDisplay()}</p>
-            <p>Elevation Gain: {getElevationGain().toFixed(1)} m</p>
-            <p onClick={() => setShowPointsModal(true)} className="points-count-link">
-              Recorded Points: <span className="clickable-count">{trackPoints.length}</span>
-            </p>
-            {isAuthed && hasCloudPoints && (
+            {trackType && <p className="stats-activity-type" style={{ margin: 0, marginBottom: 12, fontSize: '14px', color: '#666', textTransform: 'capitalize' }}>{trackType}</p>}
+            <p className="stats-start-time">Start time: {new Date(trackPoints[0].timestamp).toLocaleString()}</p>
+            <p className="stats-moving-time">Moving Time: {getMovingTime().toFixed(2)} hours</p>
+            <p className="stats-distance">Distance: {getTotalDistance().toFixed(2)} km</p>
+            <p className="stats-pace">Pace: {getPaceDisplay()}</p>
+            <p className="stats-elevation">Elevation Gain: {getElevationGain().toFixed(1)} m</p>
+            <div className="stats-actions">
               <button
-                onClick={() => {
-                  const link = `${window.location.origin}/live/${trackId}`;
-                  navigator.clipboard.writeText(link);
-                  showNotification('Link copied to clipboard!', 'success');
-                }}
-                className="share-button"
-                title="Share track"
+                type="button"
+                onClick={() => setShowPointsModal(true)}
+                className="points-count-link"
+                aria-label={`View ${trackPoints.length} recorded points`}
               >
-                <span className="material-icons">share</span>
+                <span className="material-icons" aria-hidden="true">place</span>
+                <span>Points</span>
+                <span className="clickable-count">{trackPoints.length}</span>
               </button>
-            )}
+              {isAuthed && hasCloudPoints && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const link = `${window.location.origin}/live/${trackId}`;
+                    navigator.clipboard.writeText(link);
+                    showNotification('Link copied to clipboard!', 'success');
+                  }}
+                  className="share-button"
+                  title="Share track"
+                  aria-label="Copy live track link"
+                >
+                  <span className="material-icons" aria-hidden="true">share</span>
+                </button>
+              )}
+            </div>
           </div>
         )}
 

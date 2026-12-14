@@ -48,7 +48,7 @@
 }
 
 /* Activity type */
-.stats > p:nth-of-type(1) {
+.stats > .stats-activity-type {
   grid-column: 1 / -1;
   order: 2;
   width: fit-content;
@@ -65,7 +65,7 @@
 }
 
 /* Start time */
-.stats > p:nth-of-type(2) {
+.stats > .stats-start-time {
   grid-column: 1 / -1;
   order: 3;
   margin: 2px 0 3px;
@@ -75,10 +75,10 @@
 }
 
 /* Main live metrics */
-.stats > p:nth-of-type(3),
-.stats > p:nth-of-type(4),
-.stats > p:nth-of-type(5),
-.stats > p:nth-of-type(6) {
+.stats > .stats-moving-time,
+.stats > .stats-distance,
+.stats > .stats-pace,
+.stats > .stats-elevation {
   min-width: 0;
   margin: 0;
   padding: 12px 13px;
@@ -93,53 +93,70 @@
 }
 
 /* Put the most useful at-a-glance number first. */
-.stats > p:nth-of-type(4) { order: 4; }
-.stats > p:nth-of-type(3) { order: 5; }
-.stats > p:nth-of-type(6) { order: 6; }
-.stats > p:nth-of-type(5) { order: 7; }
+.stats > .stats-distance { order: 4; }
+.stats > .stats-moving-time { order: 5; }
+.stats > .stats-elevation { order: 6; }
+.stats > .stats-pace { order: 7; }
 
-/* Recorded points acts like a light footer/action rather than another metric. */
-.stats > p:nth-of-type(7) {
+/* One compact action row keeps the map in view on small screens. */
+.stats > .stats-actions {
   grid-column: 1 / -1;
   order: 8;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 2px 0 0;
-  padding: 9px 2px 0;
-  border-top: 1px solid rgba(31, 82, 68, 0.09);
-  color: #70847d;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.stats .clickable-count {
-  display: inline-grid;
-  min-width: 30px;
-  height: 30px;
-  place-items: center;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: #e8f3ee;
-  color: #1d6b50;
-  font-weight: 850;
-}
-
-.stats .points-count-link {
-  cursor: pointer;
-}
-
-.stats .points-count-link:hover .clickable-count {
-  background: #dcece4;
-}
-
-.stats .share-button {
-  grid-column: 1 / -1;
-  order: 9;
-  justify-self: end;
+  gap: 4px;
+  min-width: 0;
   margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(31, 82, 68, 0.09);
 }
+
+.stats .stats-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #2d7357;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: none;
+}
+
+.stats .stats-actions button:hover {
+  background: #e9f5ee;
+  opacity: 1;
+}
+
+.stats .stats-actions button:focus-visible {
+  outline: 2px solid #2d7357;
+  outline-offset: -2px;
+}
+
+.stats .stats-actions .material-icons {
+  font-size: 18px;
+}
+
+.stats .stats-actions .clickable-count {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.stats .stats-actions .share-button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
 
 .controls {
   margin: 14px 0 6px;
@@ -285,10 +302,10 @@
     font-size: 19px;
   }
 
-  .stats > p:nth-of-type(3),
-  .stats > p:nth-of-type(4),
-  .stats > p:nth-of-type(5),
-  .stats > p:nth-of-type(6) {
+  .stats > .stats-moving-time,
+  .stats > .stats-distance,
+  .stats > .stats-pace,
+  .stats > .stats-elevation {
     padding: 10px;
     font-size: 12px;
   }
@@ -324,10 +341,10 @@
     padding: 11px;
   }
 
-  .stats > p:nth-of-type(3),
-  .stats > p:nth-of-type(4),
-  .stats > p:nth-of-type(5),
-  .stats > p:nth-of-type(6) {
+  .stats > .stats-moving-time,
+  .stats > .stats-distance,
+  .stats > .stats-pace,
+  .stats > .stats-elevation {
     padding: 9px 8px;
     font-size: 11px;
   }
