@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { setDoc, User } from "@junobuild/core";
 import "../styles/FeedbackModal.css";
-import { useICEvent } from './Store';
+import { useICEvent, useGlobalContext } from './Store';
+import { PrivateSupportPanel } from './PrivateSupportPanel';
+import { privateSupportPilotEnabled } from '../lib/privateSupportPilot';
 
 interface FeedbackModalProps {
     isOpen: boolean;
@@ -9,7 +11,7 @@ interface FeedbackModalProps {
     user: String | null;
     showNotification: (message: string, type: 'success' | 'error' | 'info') => void;
 }
-export const FeedbackModal = ({ isOpen, onClose, user, showNotification }: FeedbackModalProps) => {
+const LegacyFeedbackModal = ({ isOpen, onClose, user, showNotification }: FeedbackModalProps) => {
     const [feedback, setFeedback] = useState({
         message: '',
         type: 'general'
@@ -88,4 +90,15 @@ export const FeedbackModal = ({ isOpen, onClose, user, showNotification }: Feedb
             </div>
         </div>
     );
+};
+
+export const FeedbackModal = (props:FeedbackModalProps) => {
+    const {state}=useGlobalContext();
+    const pilot=privateSupportPilotEnabled(import.meta.env.DEV,import.meta.env.VITE_ENABLE_PRIVATE_SUPPORT_PILOT);
+    if(!pilot)return <LegacyFeedbackModal {...props}/>;
+    if(!props.isOpen)return null;
+    const principal=state.principal?.toText();
+    if(!state.isAuthed||!principal||principal==='2vxsx-fae')return <div className="modal-overlay"><div className="modal-content"><div className="feedback-form"><p>Sign in to use the private support pilot.</p><button onClick={props.onClose}>Close</button></div></div></div>;
+    return <PrivateSupportPanel key={principal+':'+state.authRevision} agent={state.agent} principal={principal} onClose={props.onClose}
+        config={{enabled:true,gateway:import.meta.env.VITE_PRIVATE_SUPPORT_GATEWAY_ID??'',calendar:import.meta.env.VITE_PRIVATE_SUPPORT_CALENDAR_ID??''}}/>;
 };
