@@ -1,0 +1,9 @@
+# Private support client preparation (#75)
+
+This isolated SDK is not connected to FeedbackModal or any route, and does not change existing Core addSystemTodo behavior. No production Gateway ID/Calendar is assumed. The backend contract is ICEvent/icevent_service#412 at 26de4299fd04ada2d2281d30edef96b4f69cfac0; live three-canister validation is still blocked (CI jobs have no steps/logs). Do not merge or enable the pilot until that validation and independent client CI succeed.
+
+Use the existing authenticated Alltracks HttpAgent and explicit expected principal. Configuration is opt-in and pins Gateway + Calendar. The transport only supports submit, requester status and requester list (minimal Candid record projection). Even though the existing list API sends full records from Gateway, the client actor decodes only reference fields; do not log raw traffic or imply server-side minimization. Candidate rows from the legacy list must be validated by the status API before display. Preserve pagination even when a page has no matching rows.
+
+Future UI must preserve an immutable operation (request UUID, kind, exact report and scope) for manual retry. Generate a new UUID only for an explicitly new report, never after an uncertain outcome. No raw report is persisted locally by this SDK. On reload, recover accepted/pending request IDs from the caller-scoped list and re-enter the exact report if unbound. A list miss does not prove that an in-flight submission failed. UI must retain pending request IDs in account+Gateway+Calendar-scoped durable storage before the first call, prevent cross-tab duplicate new attempts, and not automatically fall back to legacy Todo. Those UI integration steps and real Candid/replica validation remain separate release gates.
+
+Unit tests use mock actors to verify exact transport, scope, uncertain outcomes, minimal reference projection and pagination. No real submission occurs in these tests.
