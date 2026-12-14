@@ -158,15 +158,38 @@
   box-shadow: 0 10px 28px rgba(25, 118, 210, 0.24);
 }
 
-.finish-track-button {
+.App-header .bottom-controls .finish-track-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
-  border-radius: 999px;
-  background: #173f65;
-  color: #fff;
+  padding: 9px 14px;
+  border: 1px solid #b77a7a;
+  border-radius: 10px;
+  background: transparent;
+  color: #963737;
+  font-size: 14px;
+  box-shadow: none;
 }
 
-.finish-track-button:hover:not(:disabled) {
-  background: #102f4d;
+.App-header .bottom-controls .finish-track-button .material-icons {
+  font-size: 18px;
+}
+
+.App-header .bottom-controls .finish-track-button:hover:not(:disabled) {
+  background: #f9eaea;
+  color: #812c2c;
+}
+
+.App-header .bottom-controls .finish-track-button:focus-visible {
+  outline: 2px solid #963737;
+  outline-offset: 3px;
+}
+
+.App-header .bottom-controls .finish-track-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .bottom-controls {
@@ -183,7 +206,8 @@
   font-size: 14px;
 }
 
-.bottom-controls > button:last-child {
+.bottom-controls > button:last-child:not(.finish-track-button),
+.bottom-controls > button:has(+ .finish-track-button) {
   background: transparent;
   color: #a33a3a;
   border: 1px solid rgba(163, 58, 58, 0.32);
