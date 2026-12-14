@@ -883,9 +883,7 @@ function MainApp() {
           <button onClick={() => setShowClearModal(true)} disabled={!trackId && trackPoints.length === 0}>
             Clear
           </button>
-        </div>
-        {!showStartModal && trackId && recordingMode === 'manual' && (
-          <div className="finish-track-controls">
+          {!showStartModal && trackId && recordingMode === 'manual' && (
             <button
               type="button"
               onClick={() => {
@@ -897,10 +895,11 @@ function MainApp() {
               disabled={trackPoints.length < 2 || isExporting}
             >
               <span className="material-icons" aria-hidden="true">flag</span>
-              Finish Track
+              Finish
             </button>
-          </div>
-        )}
+          )}
+        </div>
+
       </header>
 
       {!trackId && (
