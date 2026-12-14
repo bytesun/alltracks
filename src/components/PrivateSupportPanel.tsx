@@ -49,11 +49,11 @@ export function PrivateSupportPanel({agent,principal,config,onClose}:Props){
     catch{if(alive.current)setNotice('Action could not be confirmed. Refresh the saved request before retrying. No automatic fallback.');}
     finally{locked.current=false;if(alive.current)setBusy(false);}
   }
-  async function refreshSlot(){
+  async function refreshSlot(keepRequestId?:string){
     if(!session)return;
     const next=await session.recovery.read();
     if(!alive.current)return;
-    if(supportSlotVersion(next)!==supportSlotVersion(slot)){setMessage('');setRecoveryCursor(null);}
+    if(supportSlotVersion(next)!==supportSlotVersion(slot)){if(next?.phase!=='pending'||next.requestId!==keepRequestId)setMessage('');setRecoveryCursor(null);}
     setSlot(next);setKind(next?.kind??'general');setReady(true);
   }
   async function submit(){
@@ -69,7 +69,7 @@ export function PrivateSupportPanel({agent,principal,config,onClose}:Props){
       if(!alive.current)return;
       const result=await session.recovery.send(operation.requestId,operation.kind,operation.message);
       if(!alive.current)return;
-      await refreshSlot();
+      await refreshSlot(operation.requestId);
       if(!alive.current)return;
       if(result.confirmed){
         setMessage('');
@@ -126,7 +126,7 @@ export function PrivateSupportPanel({agent,principal,config,onClose}:Props){
         <label>Report<textarea className="feedback-message" value={message} disabled={!ready||busy} onChange={e=>setMessage(e.target.value)} placeholder={slot?.phase==='pending'?'Exact original report':'Describe the issue'}/></label>
         <small>{Array.from(message).length}/2000 characters. Do not include passwords or recovery phrases. Report text is not saved locally.</small>
         <button type="button" className="feedback-submit" disabled={!ready||busy||!message.trim()||Array.from(message).length>2000} onClick={submit}>{slot?.phase==='pending'?'Retry original report':'Submit new report'}</button>
-        <button type="button" disabled={busy||!session} onClick={()=>run(refreshSlot)}>Refresh saved request</button>
+        <button type="button" disabled={busy||!session} onClick={()=>run(()=>refreshSlot())}>Refresh saved request</button>
       </>:<>
         <button type="button" disabled={!session||busy} onClick={()=>history()}>Refresh requests</button>
         {!historyLoaded&&<p className="support-muted">Load your requests on demand.</p>}
