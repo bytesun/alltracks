@@ -76,11 +76,19 @@ export function createSupportRecovery(client:Client,store:SupportSlotStore) {
     /** A caller-scoped server list candidate may recover a bound receipt
      * without re-entering the report. A missing row is never proof of failure.
      */
-    async recover(candidate:SupportReference){
+    async recover(requestId:string,cursor:bigint|null=null){
       const pending=await read();
-      if(pending?.phase!=='pending'||candidate.requestId!==pending.requestId||!sameScope(candidate.scope,scope))throw new Error('No matching pending support request');
+      if(pending?.phase!=='pending'||requestId!==pending.requestId)throw new Error('No matching pending support request');
+      // The status API does not echo clientRequestId. Never trust a reference
+      // supplied by a UI or local storage as proof of the request-ID binding.
+      const page=await client.list(cursor,100);
+      const matches=page.items.filter(row=>row.requestId===requestId);
+      if(matches.length>1)throw new Error('Ambiguous support request reference');
+      const candidate=matches[0];
+      if(!candidate)return {confirmed:false as const,requestId,nextCursor:page.nextCursor};
       const actual=await client.status(candidate);
-      if(actual.kind!==pending.kind||actual.reference.requirementId===null||actual.state===null)return {confirmed:false as const,requestId:pending.requestId};
+      if(actual.kind!==pending.kind)throw new Error('Support receipt mismatch');
+      if(actual.reference.requirementId===null||actual.state===null)return {confirmed:false as const,requestId,nextCursor:null};
       return {confirmed:true as const,reference:actual.reference,localReceiptSaved:await confirm(pending,actual.reference)};
     }
   };

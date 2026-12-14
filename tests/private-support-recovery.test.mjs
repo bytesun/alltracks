@@ -80,13 +80,20 @@ test('storage failure before reservation means no send; failure after remote rec
 test('recover confirmed server reference without raw report, reject unrelated or unbound candidates',async()=>{
   const store=memory();
   let bound=false;
-  const a=bind({async getMyPrivateSupportStatus(){return {ok:{...wire,requirementId:bound?[99n]:[],status:bound?[{draft:null}]:[]}}}},store);
+  let listed=false,statusCalls=0;
+  const row={id:8n,calendar:682n,clientRequestId:'private-support-v1:'+id,requirementId:[],createdAt:123n};
+  const a=bind({
+    async getMyExternalSubmissions(){return {ok:{items:listed?[row]:[{...row,clientRequestId:'private-support-v1:'+id2}],nextCursor:listed?[]:[8n]}}},
+    async getMyPrivateSupportStatus(){statusCalls++;return {ok:{...wire,requirementId:bound?[99n]:[],status:bound?[{draft:null}]:[]}}}
+  },store);
   await a.reserveNew(null,'bug',report,id);
-  const candidate={scope,requestId:id,submissionId:8n,requirementId:null,createdAt:123n};
-  await assert.rejects(a.recover({...candidate,requestId:id2}));
-  assert.equal((await a.recover(candidate)).confirmed,false);
+  await assert.rejects(a.recover(id2));
+  const missing=await a.recover(id);
+  assert.equal(missing.confirmed,false);assert.equal(missing.nextCursor,8n);assert.equal(statusCalls,0);
+  listed=true;
+  assert.equal((await a.recover(id,8n)).confirmed,false);
   bound=true;
-  const result=await a.recover(candidate);
+  const result=await a.recover(id);
   assert.equal(result.confirmed,true);assert.equal(result.reference.requirementId,99n);
   assert.equal((await a.read()).phase,'confirmed');
 });
