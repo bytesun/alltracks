@@ -94,3 +94,18 @@
     transform: rotate(360deg);
   }
 }
+
+.private-support-modal { width: min(95vw, 540px); max-height: 85vh; overflow-y: auto; }
+.private-support-modal .feedback-form { gap: 12px; }
+.private-support-modal .support-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.private-support-modal .support-heading h2 { margin:0; font-size:1.2rem; }
+.private-support-modal .support-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.private-support-modal .support-tabs [aria-pressed="true"] { font-weight:600; outline:2px solid currentColor; }
+.private-support-modal label { display:flex; flex-direction:column; gap:6px; }
+.private-support-modal .feedback-message { box-sizing:border-box; min-height:120px; }
+.private-support-modal .support-muted { font-size:.875rem; margin:0; opacity:.8; }
+.private-support-modal .support-notice,.private-support-modal .support-pending,.private-support-modal .support-request { border:1px solid #8885; border-radius:8px; padding:12px; margin:0; overflow-wrap:anywhere; }
+.private-support-modal .support-pending,.private-support-modal .support-request { display:flex; flex-direction:column; gap:8px; }
+.private-support-modal .support-pending p { margin:0; }
+.private-support-modal .feedback-submit { background:#1768b3; color:white; }
+.private-support-modal button:disabled { opacity:.55; cursor:not-allowed; }
