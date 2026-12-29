@@ -1,3 +1,4 @@
+import TrackProof from './pages/TrackProof';
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
@@ -41,6 +42,7 @@ function App() {
         <Store>
           <Layout>
             <Routes>
+              <Route path="/mcp/verify" element={<TrackProof />} />
               <Route path="/" element={<MainApp />} />
               <Route path="/tracking" element={<Tracking />} />
               <Route path="/object/:objectId" element={<ObjectJourney />} />
@@ -76,3 +78,4 @@ function App() {
 }
 
 export default App;
+
